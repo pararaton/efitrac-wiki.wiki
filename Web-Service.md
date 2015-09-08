@@ -2,7 +2,12 @@
 Intro
 ==========
 
-Bagian ini akan menjelaskan web service / API yang di support oleh Efitrac
+Bagian ini akan menjelaskan web service / API yang di support oleh Efitrac,
+untuk requestnya ke 
+
+http://SERVER-URL/rest/api 
+
+dengan parameter payload sbb
 
 ``Create``
 ----------
