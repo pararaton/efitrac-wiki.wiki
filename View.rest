@@ -38,6 +38,32 @@ Body
             ]]>
         </template>
     ```
+- **calendar**
+    Untuk view bertipe calendar    
+
+    ```xml
+                <calendar color="working_shift_id" date_start="shift_start" date_end="shift_end"
+                          string="Working Calendar" create="true" edit="true" delete="true">
+                    <field name="staff_id"/>
+                    <form string="Working Schedule Detail">
+                        <sheet>
+                            <formlayout width="100%" margin="true,false,true,false">
+                                <field name="hd_working_schedule_id" />
+                                <field name="shift_date" />
+                                <field name="staff_id" />
+                                <field name="working_shift_id" />
+                            </formlayout>
+                        </sheet>
+                    </form>
+                </calendar>
+    ```
+   Attribute yang harus ada adalah:
+   - `color`:untuk menampilkan warna sesuai dengan value field yang dipilih
+   - `date_start`:untuk menentukan acuan field mana yang dipakai sebagai start date (harus ada)
+   - `date_end`:untuk menentukan acuan field mana yang dipakai sebagai end date (jika tidak ada dianggap 1 day  event)
+   -  `create` or `edit` or `delete`: untuk menentukan apakah calendar view ini bisa create/edit/delete (default:true)
+
+   Pada contoh, di dalam calendar terdapat sebuah field, field ini digunakan untuk title yang akan ditunjukan pada calendar. Di dalam calendar juga terdapat form yang akan digunakan ketika create event baru.
 
     Contoh membuat kanban view:
     ```xml
