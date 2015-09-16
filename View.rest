@@ -24,22 +24,8 @@ Body
 - **tree**
     Untuk view bertipe list
 
-- **kanban**
-    Untuk view bertipe kanban
-
-    Isi dari kanban view bisa di custom menggunakan HTML view.
-    Kanban view ini menggunakan template engine "Apache Velocity".
-    Untuk membuat tampilan kanban harus dibungkus menggunakan.
-
-    ```xml
-        <template>
-            <![CDATA[
-                ...
-            ]]>
-        </template>
-    ```
 - **calendar**
-    Untuk view bertipe calendar    
+    Untuk view bertipe calendar.
 
     ```xml
                 <calendar color="working_shift_id" date_start="shift_start" date_end="shift_end"
@@ -58,12 +44,28 @@ Body
                 </calendar>
     ```
    Attribute yang harus ada adalah:
+
    - `color`:untuk menampilkan warna sesuai dengan value field yang dipilih
    - `date_start`:untuk menentukan acuan field mana yang dipakai sebagai start date (harus ada)
    - `date_end`:untuk menentukan acuan field mana yang dipakai sebagai end date (jika tidak ada dianggap 1 day  event)
    -  `create` or `edit` or `delete`: untuk menentukan apakah calendar view ini bisa create/edit/delete (default:true)
 
    Pada contoh, di dalam calendar terdapat sebuah field, field ini digunakan untuk title yang akan ditunjukan pada calendar. Di dalam calendar juga terdapat form yang akan digunakan ketika create event baru.
+
+- **kanban**
+    Untuk view bertipe kanban
+
+    Isi dari kanban view bisa di custom menggunakan HTML view.
+    Kanban view ini menggunakan template engine "Apache Velocity".
+    Untuk membuat tampilan kanban harus dibungkus menggunakan.
+
+    ```xml
+        <template>
+            <![CDATA[
+                ...
+            ]]>
+        </template>
+    ```
 
     Contoh membuat kanban view:
     ```xml
