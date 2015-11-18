@@ -15,7 +15,7 @@ dengan parameter payload sbb
 ```JSON
 {
   "uid": "2",
-  "pwd": "test1190",
+  "pwd": "USER_PASSWORD",
   "data": [
     {
       "transmit_id": "f555f2ae-adb7-4a46-a33f-85d74b2c6b9c",
@@ -79,7 +79,7 @@ dengan parameter payload sbb
 ```JSON
 {
   "uid": "2",
-  "pwd": "test1190",
+  "pwd": "USER_PASSWORD",
   "data": [
     {
       "transmit_id": "4257253e-a2d3-46b1-a832-2d2461d1a4af",
@@ -118,7 +118,7 @@ dengan parameter payload sbb
 ```JSON
 {
   "uid": "2",
-  "pwd": "test1190",
+  "pwd": "USER_PASSWORD",
   "data": [
     {
       "transmit_id": "9f0b641c-a54e-482b-a300-602a28ca2b94",
@@ -176,7 +176,7 @@ dengan parameter payload sbb
 ```JSON
 {
   "uid": "1",
-  "pwd": "test1190",
+  "pwd": "USER_PASSWORD",
   "data": [
     {
       "transmit_id": "8a6d99d4-b9bf-4937-a857-32a2f29e4c3c",
@@ -247,7 +247,7 @@ dengan parameter payload sbb
 ```JSON
 {
   "uid": "2",
-  "pwd": "test1190",
+  "pwd": "USER_PASSWORD",
   "data": [
     {
       "transmit_id": "a114375f-2d63-4417-bb00-848d39b5982d",
@@ -283,6 +283,57 @@ dengan parameter payload sbb
       "cmd": "execute_kw",
       "method": "write",
       "model": "hotel.country"
+    }
+  ]
+}
+```
+``Invoke Method``
+---------------
+``Request``
+```JSON
+{
+  "uid": "2",
+  "pwd": "USER_PASSWORD",
+  "data": [
+    {
+      "transmit_id": "a114375f-2d63-4417-bb00-848d39b5982d",
+      "cmd": "execute_kw",
+      "method": "METHOD_NAME",
+      "model": "MODEL_NAME",
+      "params": {
+        "param1": "param1Value",
+        "param2": 2
+      }
+    }
+  ]
+}
+```
+``Method Example``
+```JAVA
+    public Map<String, Object> methodToBeInvoked(long uid, Map<String, Object> context) {
+        Map<String, Object> result = new HashMap<>();
+
+        Cursor cursor = new Cursor(null);
+        List<Map<String, Object>> resUsers = cursor.executeFetchAll("select * from res_users");
+
+        result.put("users", resUsers);
+        result.put("count", resUsers.size());
+        result.put("message", "hello");
+        result.put("param1", context.get("param1"));
+        result.put("param2", context.get("param2"));
+
+        return result;
+    }
+```
+``Reponse``
+```JSON
+{
+  "result": [
+    {
+      "VAL1": "value1",
+      "VAL2": "value2",
+      "VAL3": "value3",
+      "VAL4": "value4"
     }
   ]
 }
